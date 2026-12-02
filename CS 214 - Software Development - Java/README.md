@@ -48,4 +48,25 @@ The application relies on a flexible CLI argument-parsing dispatch mechanism tha
 ## System Architecture & I/O Specifications
 
 ### Input Data Format
-Accepts clean, header
+
+Use a CSV file with no header and one rating per line, in `song,user,rating` order:
+
+```csv
+Song One,Alice,5
+Song Two,Alice,3
+Song One,Bob,4
+```
+
+The parser skips blank lines, trims whitespace around fields, and requires exactly three comma-separated fields. Ratings must be integers from 1 through 5. It splits lines on commas rather than interpreting CSV quoting, so fields cannot contain commas. An empty file is rejected.
+
+### Build & Run
+
+The repository does not currently include a Gradle wrapper. With Gradle installed, run the following from this project directory:
+
+```bash
+gradle test
+gradle run --args="ratings.csv output.csv"
+gradle run --args="ratings.csv output.csv -u"
+```
+
+If a Gradle wrapper is added to the project, the equivalent commands are `./gradlew test` and `./gradlew run --args="ratings.csv output.csv"`. The first two arguments are the input and output paths. Omit the mode for song statistics, or use `-a`, `-u`, or `-p` for user analysis, song similarity, or predictions. Use `-r` followed by one or more song titles for recommendations, or `-s` followed by a playlist size and at least that many selected song titles for playlist generation. Quote song titles containing spaces within the `--args` value.
