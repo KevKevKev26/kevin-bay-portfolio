@@ -48,4 +48,14 @@ flowchart TD
 
 ## Hardware & Rack Cabling Photos
 
-*Placeholder: Add photos of the host hardware, rack or equipment layout, patch panel, and Cat6 cabling and terminations.*
+![Full homelab rack assembly](images/20260115_012213.jpg)
+
+*Full homelab rack assembly featuring the TecMojo open-frame rack, structured Cat6 patch panel cabling, desktop switch, Raspberry Pi node, rack-mounted monitor, Blackmagic HyperDeck deck, and 2U bare-metal server chassis.*
+
+![Cat6 patch panel and rack-mounted console displaying btop](images/20260115_012216.jpg)
+
+*Close-up of the Cat6 patch panel and rack-mounted console displaying live `btop` telemetry: approximately 187 GiB / 200 GB RAM allocation, storage mounts, network I/O, and active Linux processes.*
+
+![Internal workstation hardware and components](images/20240730_214540.jpg)
+
+*Internal workstation hardware diagnostics and component-level layout, including the motherboard, RAM DIMMs, cooling assembly, power supply, and PCIe expansion slots.*
