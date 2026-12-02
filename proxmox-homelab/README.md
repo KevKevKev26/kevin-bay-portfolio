@@ -24,9 +24,9 @@ A hands-on infrastructure lab built around Proxmox VE, GPU workloads, segmented 
 
 ```mermaid
 flowchart TD
-    ISP["Fort Collins Connexion Fiber\n(Nokia ONT)"] -->|2.5G WAN| GW["Calix GigaSpire GS4229E\n(Primary Router / DHCP / Firewall)"]
+    ISP["Fiber Internet\n(ONT)"] -->|2.5G WAN| GW["Primary Router\n(DHCP / Firewall)"]
 
-    GW -->|Wi-Fi 6| UP["Upstairs Clients & IoT\n(House-5G / CF2.4)"]
+    GW -->|Wi-Fi 6| UP["Upstairs Wi-Fi 6 LAN\n(Clients & IoT)"]
     GW -->|Wireless Backhaul| MESH["TP-Link Deco M5 Mesh\n(Access Point Mode - Basement)"]
     GW -->|Cat6 Patch Panel| PVE["Proxmox VE Bare-Metal Host\n(200 GB RAM | NVIDIA Tesla P4)"]
 
