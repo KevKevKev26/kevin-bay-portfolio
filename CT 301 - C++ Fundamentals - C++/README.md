@@ -31,7 +31,53 @@ A high-performance C++ implementation of Conway's Game of Life simulation, featu
 
 ## Compilation & Usage Directions
 
-### Project Compilation
-Build the application binary natively utilizing the custom `Makefile` via GCC/G++:
+### Build
+
+Run the Makefile from the `src` directory, where its source-file paths resolve:
+
 ```bash
-make
+cd src
+make -f ../Makefile
+```
+
+The Makefile invokes `g++` with `-Wall -g -std=c++11` and creates `src/GOLApp`. To remove build products, run `make -f ../Makefile clean` from `src`.
+
+### Input Format
+
+The first line contains the board height and width, followed by exactly that many rows of cells. By default, `1` is live and `0` is dead:
+
+```text
+5 5
+00000
+00100
+00100
+00100
+00000
+```
+
+Save this example as `board.txt` in the directory from which you run the commands below. Each row must have exactly the declared width. Blank lines are ignored.
+
+### Usage / CLI Flags
+
+From `src`, run for 20 generations and print every second generation:
+
+```bash
+./GOLApp -f board.txt -g 20 -p 2
+```
+
+Enable the three-state decay variant with `-s`, or wrap board edges with `-w`:
+
+```bash
+./GOLApp -f board.txt -g 20 -s
+./GOLApp -f board.txt -g 20 -w
+```
+
+`-s` and `-w` are mutually exclusive. To pause every five generations and keep up to 100 saved states:
+
+```bash
+./GOLApp -f board.txt -g 20 -x 5 -r 100
+```
+
+At the pause prompt, use `r 2` to roll back two saved generations, `a 1 2` to make row 1, column 2 live, `d 1 2` to make it dead, or `e 1 2` to set it to the decay state. Coordinates are zero-based; `x` resumes the simulation. The rollback buffer limits how far back you can go. The generation count controls simulation steps, including steps taken after a rollback.
+
+Other options are `-a`, `-d`, and `-e` to set distinct live, dead, and decay display characters, and `-o` to write board output to a file. The input board must use the selected live and dead characters.
